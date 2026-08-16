@@ -15,6 +15,8 @@
       </div>
 
       <TransactionList :transactions="initialTransactions" />
+
+      <TransactionSummary :transactions="initialTransactions" />
     </div>
   </main>
 </template>
