@@ -9,7 +9,7 @@
       </p>
 
       <p class="mt-2 text-lg font-bold text-success-500">
-        +{{ formatAmount(income) }}
+        +&nbsp;{{ formatAmount(income) }} تومان
       </p>
     </div>
 
@@ -22,7 +22,7 @@
       </p>
 
       <p class="mt-2 text-lg font-bold text-danger-500">
-        -{{ formatAmount(expense) }}
+        -&nbsp;{{ formatAmount(expense) }} تومان
       </p>
     </div>
 
@@ -42,7 +42,8 @@
                         : 'text-danger-500'
                 "
       >
-        {{ balance >= 0 ? '+' : '-' }}{{ formatAmount(Math.abs(balance)) }}
+        {{balance >= 0 ? '+' : '-'}}
+        {{formatAmount(Math.abs(balance))}} تومان
       </p>
     </div>
   </div>
