@@ -8,13 +8,14 @@
         مدیریت مالی شخصی
       </h1>
 
-      <p class="mt-3 text-gray-500">
-        درآمدها و هزینه‌های خود را مدیریت کنید.
+      <p className="mt-4 text-base leading-8 text-gray-500">
+        یک ابزار ساده برای مشاهده و مدیریت تراکنش‌های مالی
       </p>
 
       <NuxtLink
           to="/transactions"
-          class="mt-6 inline-block rounded-lg bg-gray-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
+          class="mt-6 inline-block rounded-lg bg-gray-900 px-5 py-3 text-sm font-medium
+           text-white transition hover:bg-gray-800"
       >
         مشاهده تراکنش‌ها
       </NuxtLink>
