@@ -1,75 +1,119 @@
-# Nuxt Minimal Starter
+# Financial Transactions
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A simple financial transaction management interface built with Nuxt and TypeScript.
 
-## Setup
+The application allows users to view, filter, search, and create financial transactions
+while keeping the current filters in the URL.
 
-Make sure to install dependencies:
+## Features
+
+* Display financial transactions
+* Income and expense summary
+* Filter by transaction type
+* Search transaction descriptions
+* Persist filters in URL query parameters
+* Create new transactions
+* Immediate list and summary updates after creating a transaction
+
+## Tech Stack
+
+* Nuxt
+* Vue
+* TypeScript
+* Tailwind CSS
+* Pinia
+* Moment Jalaali
+
+## State Management
+
+Pinia is used to manage transaction data.
+
+The transaction store contains the transaction list and actions
+such as adding and fetching transactions.
+This allows the transaction list and summary
+to update immediately after a new transaction is created.
+
+## Data
+
+The project does not use a real backend.
+
+Initial transaction data is stored locally and accessed through a small mock service
+that simulates an asynchronous API request.
+This also allows the application to demonstrate loading and error states.
+
+## Filtering and Search
+
+Transaction filters are persisted in the URL.
+
+Example:
+
+```text
+/transactions?type=expense&search=خرید
+```
+
+This means the selected filters remain active after refreshing the page.
+
+Search is performed on transaction descriptions and
+uses a debounce delay to avoid updating the URL on every keystroke.
+
+## Project Structure
+
+```text
+app/
+  assets/
+    css/
+  components/
+    base/
+  data/
+  pages/
+  services/
+  stores/
+shared/
+  types/
+public/
+  fonts/
+```
+
+* `app`: Nuxt application source
+* `app/assets`: global styles
+* `app/components`: application components
+* `app/components/base`: reusable UI components such as table, modal, and toast
+* `app/data`: initial mock transaction data
+* `app/pages`: Nuxt routes and page metadata
+* `app/services`: mock data access layer
+* `app/stores`: Pinia stores
+* `shared/types`: shared TypeScript types
+* `public/fonts`: local font files
+
+## Getting Started
+
+Install dependencies:
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Start the development server:
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Open:
 
-Build the application for production:
+```text
+http://localhost:3000
+```
+
+Transaction list:
+
+```text
+http://localhost:3000/transactions
+```
+
+## Production Build
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
 npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
