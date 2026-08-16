@@ -14,7 +14,13 @@
         </p>
       </div>
 
-      <TransactionFilters :active-type="activeType" />
+      <div
+          class="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <CreateTransaction />
+
+        <TransactionFilters :active-type="activeType" />
+      </div>
 
       <div
           v-if="isLoading"
