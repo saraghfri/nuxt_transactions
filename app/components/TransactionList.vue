@@ -13,7 +13,7 @@
                 : 'font-semibold text-red-600'
         "
           >
-            {{ row.type === 'income' ? '+' : '-' }}&nbsp;{{ row.amount.toLocaleString('fa-IR') }} تومان
+            {{ row.type === 'income' ? '+' : '-' }}&nbsp;{{ formatAmount(row.amount) }} تومان
           </div>
         </template>
 
@@ -38,8 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import moment from 'moment-jalaali'
-
+import {formatAmount, formatDate} from '~/utils'
 import type {Transaction} from '#shared/types/transaction'
 
 defineProps<{
@@ -70,8 +69,4 @@ const columns = [
 ]
 
 const getRowKey = (transaction: Transaction) => transaction.id
-
-const formatDate = (date: string) => {
-  return moment(date).format('jYYYY/jMM/jDD')
-}
 </script>

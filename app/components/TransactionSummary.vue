@@ -49,6 +49,7 @@
 </template>
 
 <script setup lang="ts">
+import {formatAmount} from '~/utils'
 import type {Transaction} from '#shared/types/transaction'
 
 const props = defineProps<{
@@ -72,8 +73,4 @@ const expense = computed(() => {
 })
 
 const balance = computed(() => income.value - expense.value)
-
-const formatAmount = (amount: number) => {
-  return amount.toLocaleString('fa-IR')
-}
 </script>
