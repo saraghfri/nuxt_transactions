@@ -7,14 +7,14 @@
     <template #cell="{ row, column }">
       <template v-if="column.key === 'amount'">
                 <span
-                    class="font-medium"
                     :class="
                         row.type === 'income'
-                            ? 'text-success-500'
-                            : 'text-danger-500'
+                            ? 'font-semibold text-green-600'
+                            : 'font-semibold text-red-600'
                     "
                 >
-                    {{ row.type === 'income' ? '+' : '-' }}{{ formatAmount(row.amount) }}
+                    {{ row.type === 'income' ? '+' : '-' }}
+                    {{ row.amount.toLocaleString('fa-IR') }} تومان
                 </span>
       </template>
 
@@ -70,10 +70,6 @@ const columns = [
 ]
 
 const getRowKey = (transaction: Transaction) => transaction.id
-
-const formatAmount = (amount: number) => {
-  return amount.toLocaleString('fa-IR')
-}
 
 const formatDate = (date: string) => {
   return moment(date).format('jYYYY/jMM/jDD')

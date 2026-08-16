@@ -102,13 +102,13 @@ npm run dev
 Open:
 
 ```text
-http://localhost:3000
+http://localhost:3002
 ```
 
 Transaction list:
 
 ```text
-http://localhost:3000/transactions
+http://localhost:3002/transactions
 ```
 
 ## Production Build
