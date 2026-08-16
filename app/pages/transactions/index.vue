@@ -13,10 +13,15 @@
           لیست درآمدها و هزینه‌های شما
         </p>
       </div>
+
+      <TransactionList :transactions="initialTransactions" />
     </div>
   </main>
 </template>
+
 <script setup lang="ts">
+import {initialTransactions} from '~/data/transactions'
+
 useSeoMeta({
   title: 'لیست تراکنش‌ها',
   description: 'مشاهده درآمدها و هزینه‌های ثبت شده',
