@@ -16,7 +16,42 @@
 
       <TransactionFilters :active-type="activeType" />
 
-      <template v-if="filteredTransactions.length">
+      <div
+          v-if="isLoading"
+          class="flex min-h-48 items-center justify-center rounded-xl border border-gray-200 bg-white px-4"
+      >
+        <p class="text-center text-sm text-gray-500">
+          در حال دریافت تراکنش‌ها...
+        </p>
+      </div>
+
+      <div
+          v-else-if="error"
+          class="flex min-h-48 flex-col items-center justify-center gap-4 rounded-xl border border-danger-200 bg-white px-4 text-center"
+      >
+        <p class="text-sm text-danger-500">
+          {{ error }}
+        </p>
+
+        <button
+            type="button"
+            class="cursor-pointer rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800"
+            @click="transactionStore.fetchTransactions"
+        >
+          تلاش مجدد
+        </button>
+      </div>
+
+      <div
+          v-else-if="filteredTransactions.length === 0"
+          class="flex min-h-48 items-center justify-center rounded-xl border border-gray-200 bg-white px-4"
+      >
+        <p class="text-sm text-gray-500">
+          تراکنشی پیدا نشد.
+        </p>
+      </div>
+
+      <template v-else>
         <TransactionList
             :transactions="filteredTransactions"
         />
@@ -25,24 +60,22 @@
             :transactions="filteredTransactions"
         />
       </template>
-
-      <div
-          v-else
-          class="flex min-h-48 items-center justify-center rounded-xl border border-gray-200 bg-white px-4"
-      >
-        <p class="text-sm text-gray-500">
-          تراکنشی پیدا نشد.
-        </p>
-      </div>
     </div>
   </main>
 </template>
 
 <script setup lang="ts">
-import {initialTransactions} from '~/data/transactions'
 import type {TransactionType} from '#shared/types/transaction'
 
 const route = useRoute()
+
+const transactionStore = useTransactionStore()
+
+const {
+  transactions,
+  isLoading,
+  error,
+} = storeToRefs(transactionStore)
 
 const activeType = computed<'all' | TransactionType>(() => {
   return route.query.type === 'income' || route.query.type === 'expense'
@@ -57,7 +90,7 @@ const search = computed(() => {
 })
 
 const filteredTransactions = computed(() => {
-  return initialTransactions.filter((transaction) => {
+  return transactions.value.filter((transaction) => {
     const matchesType =
         activeType.value === 'all' ||
         transaction.type === activeType.value
@@ -70,6 +103,10 @@ const filteredTransactions = computed(() => {
 
     return matchesType && matchesSearch
   })
+})
+
+onMounted(() => {
+  transactionStore.fetchTransactions()
 })
 
 useSeoMeta({
