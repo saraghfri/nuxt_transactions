@@ -1,8 +1,10 @@
 <template>
   <div>
     <button
+        data-cy="create-transaction"
         type="button"
-        class="w-full cursor-pointer whitespace-nowrap rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800 sm:w-auto"
+        class="w-full cursor-pointer whitespace-nowrap rounded-lg bg-gray-900
+        px-4 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800 sm:w-auto"
         @click="openModal"
     >
       ثبت تراکنش جدید
@@ -14,7 +16,9 @@
         @close="closeModal"
     >
       <form
+          data-cy="transaction-form"
           class="flex flex-col gap-4"
+          novalidate
           @submit.prevent="handleSubmit"
       >
         <div>
@@ -28,14 +32,16 @@
           <input
               id="amount"
               v-model="formData.amount"
+              data-cy="transaction-amount"
               type="number"
-              min="0"
+              min="1000"
               placeholder="مبلغ تراکنش"
               class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-gray-400"
           >
 
           <p
               v-if="errors.amount"
+              data-cy="error-amount"
               class="mt-1 text-xs text-danger-500"
           >
             {{ errors.amount }}
@@ -53,6 +59,7 @@
           <select
               id="type"
               v-model="formData.type"
+              data-cy="transaction-type"
               class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-gray-400"
           >
             <option value="expense">
@@ -76,6 +83,7 @@
           <select
               id="category"
               v-model="formData.category"
+              data-cy="transaction-category"
               class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-gray-400"
           >
             <option value="">
@@ -93,6 +101,7 @@
 
           <p
               v-if="errors.category"
+              data-cy="error-category"
               class="mt-1 text-xs text-danger-500"
           >
             {{ errors.category }}
@@ -110,6 +119,7 @@
           <input
               id="description"
               v-model="formData.description"
+              data-cy="transaction-description"
               type="text"
               placeholder="توضیحات تراکنش"
               class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-gray-400"
@@ -117,6 +127,7 @@
 
           <p
               v-if="errors.description"
+              data-cy="error-description"
               class="mt-1 text-xs text-danger-500"
           >
             {{ errors.description }}
@@ -124,6 +135,7 @@
         </div>
 
         <button
+            data-cy="submit-transaction"
             type="submit"
             class="mt-2 cursor-pointer rounded-lg bg-gray-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
         >
@@ -138,7 +150,7 @@
 import type {TransactionType} from '#shared/types/transaction'
 
 interface FormData {
-  amount: string
+  amount: string | number
   type: TransactionType
   category: string
   description: string
@@ -205,10 +217,10 @@ const validate = () => {
 
   const amount = Number(formData.amount)
 
-  if (!formData.amount) {
+  if (formData.amount === '') {
     errors.amount = 'مبلغ را وارد کنید.'
-  } else if (amount <= 0) {
-    errors.amount = 'مبلغ باید بیشتر از صفر باشد.'
+  } else if (amount < 1000) {
+    errors.amount = 'مبلغ باید حداقل ۱,۰۰۰ تومان باشد.'
   }
 
   if (!formData.category) {
@@ -235,7 +247,7 @@ const handleSubmit = () => {
     type: formData.type,
     category: formData.category,
     description: formData.description.trim(),
-    date: new Date().toISOString().split('T')[0],
+    date: new Date().toISOString().slice(0, 10),
   })
 
   closeModal()

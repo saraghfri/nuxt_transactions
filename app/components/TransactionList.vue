@@ -1,38 +1,40 @@
 <template>
-  <BaseTable
-      :data="transactions"
-      :columns="columns"
-      :get-row-key="getRowKey"
-  >
-    <template #cell="{ row, column }">
-      <template v-if="column.key === 'amount'">
-        <div :class="
+  <div data-cy="transaction-list">
+    <BaseTable
+        :data="transactions"
+        :columns="columns"
+        :get-row-key="getRowKey"
+    >
+      <template #cell="{ row, column }">
+        <template v-if="column.key === 'amount'">
+          <div :class="
             row.type === 'income'
                 ? 'font-semibold text-green-600'
                 : 'font-semibold text-red-600'
         "
-        >
-          {{ row.type === 'income' ? '+' : '-' }}&nbsp;{{ row.amount.toLocaleString('fa-IR') }} تومان
-        </div>
-      </template>
+          >
+            {{ row.type === 'income' ? '+' : '-' }}&nbsp;{{ row.amount.toLocaleString('fa-IR') }} تومان
+          </div>
+        </template>
 
-      <template v-else-if="column.key === 'type'">
-        {{ row.type === 'income' ? 'درآمد' : 'هزینه' }}
-      </template>
+        <template v-else-if="column.key === 'type'">
+          {{ row.type === 'income' ? 'درآمد' : 'هزینه' }}
+        </template>
 
-      <template v-else-if="column.key === 'category'">
-        {{ row.category }}
-      </template>
+        <template v-else-if="column.key === 'category'">
+          {{ row.category }}
+        </template>
 
-      <template v-else-if="column.key === 'description'">
-        {{ row.description }}
-      </template>
+        <template v-else-if="column.key === 'description'">
+          {{ row.description }}
+        </template>
 
-      <template v-else-if="column.key === 'date'">
-        {{ formatDate(row.date) }}
+        <template v-else-if="column.key === 'date'">
+          {{ formatDate(row.date) }}
+        </template>
       </template>
-    </template>
-  </BaseTable>
+    </BaseTable>
+  </div>
 </template>
 
 <script setup lang="ts">

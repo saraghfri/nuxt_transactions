@@ -52,6 +52,7 @@
 
       <div
           v-else-if="filteredTransactions.length === 0"
+          data-cy="empty-state"
           class="flex min-h-48 items-center justify-center rounded-xl border border-gray-200 bg-white px-4"
       >
         <p class="text-sm text-gray-500">

@@ -2,6 +2,7 @@
   <div class="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
     <input
         v-model="search"
+        data-cy="transaction-search"
         type="text"
         placeholder="جستجو در توضیحات..."
         class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-gray-400 sm:min-w-[280px]"
@@ -11,6 +12,7 @@
       <NuxtLink
           v-for="filter in filters"
           :key="filter.value"
+          :data-cy="`filter-${filter.value}`"
           :to="getFilterTo(filter.value)"
           class="flex-1 whitespace-nowrap rounded-lg px-4 py-2.5 text-center text-sm font-medium transition sm:flex-none"
           :class="

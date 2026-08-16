@@ -1,6 +1,9 @@
 <template>
   <div class="grid gap-4 sm:grid-cols-3">
-    <div class="rounded-xl border border-gray-200 bg-white p-4 text-center">
+    <div
+        data-cy="summary-income"
+        class="rounded-xl border border-gray-200 bg-white p-4 text-center"
+    >
       <p class="text-sm text-gray-500">
         جمع درآمد
       </p>
@@ -10,7 +13,10 @@
       </p>
     </div>
 
-    <div class="rounded-xl border border-gray-200 bg-white p-4 text-center">
+    <div
+        data-cy="summary-expense"
+        class="rounded-xl border border-gray-200 bg-white p-4 text-center"
+    >
       <p class="text-sm text-gray-500">
         جمع هزینه
       </p>
@@ -20,7 +26,10 @@
       </p>
     </div>
 
-    <div class="rounded-xl border border-gray-200 bg-white p-4 text-center">
+    <div
+        data-cy="summary-balance"
+        class="rounded-xl border border-gray-200 bg-white p-4 text-center"
+    >
       <p class="text-sm text-gray-500">
         مانده کل
       </p>

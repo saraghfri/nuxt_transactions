@@ -117,3 +117,11 @@ http://localhost:3002/transactions
 npm run build
 npm run preview
 ```
+## E2E Testing
+
+End-to-end tests are implemented with Cypress.
+
+Open Cypress:
+
+```bash
+npx cypress open

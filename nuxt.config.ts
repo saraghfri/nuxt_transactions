@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
+    compatibilityDate: '2026-08-16',
     modules: [
         '@pinia/nuxt',
     ],
