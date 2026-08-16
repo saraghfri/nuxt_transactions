@@ -6,16 +6,14 @@
   >
     <template #cell="{ row, column }">
       <template v-if="column.key === 'amount'">
-                <span
-                    :class="
-                        row.type === 'income'
-                            ? 'font-semibold text-green-600'
-                            : 'font-semibold text-red-600'
-                    "
-                >
-                    {{ row.type === 'income' ? '+' : '-' }}
-                    {{ row.amount.toLocaleString('fa-IR') }} تومان
-                </span>
+        <div :class="
+            row.type === 'income'
+                ? 'font-semibold text-green-600'
+                : 'font-semibold text-red-600'
+        "
+        >
+          {{ row.type === 'income' ? '+' : '-' }}&nbsp;{{ row.amount.toLocaleString('fa-IR') }} تومان
+        </div>
       </template>
 
       <template v-else-if="column.key === 'type'">

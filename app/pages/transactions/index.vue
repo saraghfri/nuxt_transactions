@@ -3,7 +3,7 @@
       dir="rtl"
       class="min-h-screen bg-gray-50 px-3 py-5 text-right text-gray-900 sm:px-6 sm:py-8"
   >
-    <div class="mx-auto flex w-full max-w-4xl flex-col gap-4">
+    <div class="mx-auto flex w-full max-w-5xl flex-col gap-4">
       <div>
         <h1 class="text-xl font-bold sm:text-2xl">
           تراکنش‌های مالی
@@ -19,7 +19,9 @@
       >
         <CreateTransaction />
 
-        <TransactionFilters :active-type="activeType" />
+        <div class="w-full sm:max-w-xl">
+          <TransactionFilters :active-type="activeType" />
+        </div>
       </div>
 
       <div
