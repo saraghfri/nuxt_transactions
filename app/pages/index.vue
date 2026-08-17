@@ -8,7 +8,7 @@
         مدیریت مالی شخصی
       </h1>
 
-      <p className="mt-4 text-base leading-8 text-gray-500">
+      <p class="mt-4 text-base leading-8 text-gray-500">
         یک ابزار ساده برای مشاهده و مدیریت تراکنش‌های مالی
       </p>
 
